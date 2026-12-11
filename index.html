@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аль-Фаида — Халяльные колбасы, сосиски и копчёная рыба</title>
+  <meta name="description" content="Аль-Фаида — натуральная халяльная продукция без сои. Колбасы, сосиски, копчёная рыба. Собственное производство в Египте.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --green-dark: #06231a;
+      --green: #0b3628;
+      --green-mid: #0f4535;
+      --green-light: #12503c;
+      --gold: #d4af37;
+      --gold-light: #f5d76e;
+      --text: #f3f0e6;
+      --text-muted: #b9c4b8;
+      --danger: #ff8a8a;
+      --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+      --font-display: "Georgia", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, var(--green-light) 0%, var(--green) 45%, var(--green-dark) 100%);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      position: sticky;
+      top: 0;
+      background: rgba(6, 35, 26, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .nav-links a { text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 8px 20px;
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      background: rgba(212, 175, 55, 0.08);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+      text-wrap: balance;
+    }
+    .accent {
+      color: var(--gold);
+      background: linear-gradient(120deg, var(--gold) 0%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      font-size: clamp(1rem, 2.8vw, 1.3rem);
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin: 0 auto 28px;
+      text-wrap: pretty;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 34px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 60px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      color: #10261c;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(212, 175, 55, 0.55); }
+    .btn-outline {
+      color: var(--gold-light);
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.6);
+    }
+    .btn-outline:hover { background: rgba(212, 175, 55, 0.1); transform: translateY(-2px); }
+
+    .divider {
+      width: 90px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius: 3px;
+      margin: 0 auto 48px;
+    }
+
+    /* Section */
+    section { padding: 56px 0; }
+    .section-title {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 60ch;
+      margin: 0 auto 40px;
+      font-size: 1.02rem;
+      text-wrap: pretty;
+    }
+
+    /* Catalog */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .product {
+      background: linear-gradient(160deg, rgba(18, 80, 60, 0.6) 0%, rgba(6, 35, 26, 0.85) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .product:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 44px rgba(0,0,0,0.4), 0 0 24px rgba(212,175,55,0.12);
+    }
+    .product-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #0a2f23;
+    }
+    .product-img.placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, #124233 0%, #0a2a20 100%);
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+    }
+    .product-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .product-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(212,175,55,0.12);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .product h3 { font-size: 1.25rem; color: #fff; }
+    .product p { color: var(--text-muted); font-size: 0.95rem; flex: 1; }
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .price { font-size: 1.2rem; font-weight: 800; color: var(--gold); }
+    .weight { font-size: 0.85rem; color: var(--text-muted); }
+    .btn-sm {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 40px;
+      border: 1px solid rgba(212,175,55,0.6);
+      background: transparent;
+      color: var(--gold-light);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-sm:hover { background: rgba(212,175,55,0.15); }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 10px;
+    }
+    .feature {
+      text-align: center;
+      padding: 28px 18px;
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 16px;
+      background: rgba(6,35,26,0.35);
+    }
+    .feature .icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .feature h3 { color: var(--gold-light); margin-bottom: 8px; font-size: 1.05rem; }
+    .feature p { color: var(--text-muted); font-size: 0.92rem; }
+
+    /* Order form */
+    .order-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, rgba(18, 80, 60, 0.55) 0%, rgba(6, 35, 26, 0.8) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .field { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 0.9rem; color: #e6e2d6; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(212,175,55,0.28);
+      background: rgba(3, 20, 15, 0.55);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input::placeholder, textarea::placeholder { color: #7f8f86; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.12);
+    }
+    select option { background: #0b3628; color: #f3f0e6; }
+    textarea { min-height: 110px; resize: vertical; }
+    .form-note {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .form-actions { margin-top: 24px; text-align: center; }
+    .form-actions .btn { min-width: 260px; justify-content: center; }
+    .form-error { color: var(--danger); font-size: 0.9rem; margin-top: 12px; text-align: center; min-height: 1.2em; }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 32px;
+      border-top: 1px solid rgba(212,175,55,0.18);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    footer .brand { display: inline-block; margin-bottom: 10px; }
+    footer .contacts { margin-top: 10px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    footer .contacts a { color: var(--gold-light); text-decoration: none; }
+    footer .copy { margin-top: 20px; font-size: 0.82rem; color: rgba(185,196,184,0.6); }
+
+    /* Hero trust */
+    .hero-trust {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .hero-stars { color: var(--gold); letter-spacing: 2px; font-size: 1rem; }
+    .hero-trust .dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(212, 175, 55, 0.5); }
+
+    /* FAQ */
+    .faq-wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item {
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 14px;
+      background: rgba(6, 35, 26, 0.4);
+      overflow: hidden;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .faq-item[open] { border-color: rgba(212, 175, 55, 0.5); background: rgba(18, 80, 60, 0.35); }
+    .faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 20px 24px;
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      color: var(--gold);
+      font-size: 1.4rem;
+      line-height: 1;
+      transition: transform 0.25s ease;
+    }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item p { padding: 0 24px 22px; color: var(--text-muted); font-size: 0.96rem; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+      .wa-float::before { animation: none; }
+    }
+
+    /* Golden press glow */
+    .btn:active, .btn-sm:active, .wa-float:active {
+      transform: scale(0.96);
+      box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.30), 0 0 30px 6px rgba(245, 215, 110, 0.65) !important;
+    }
+    .btn.pressed, .btn-sm.pressed, .wa-float.pressed {
+      animation: goldPress 0.6s ease;
+    }
+    @keyframes goldPress {
+      0%   { box-shadow: 0 0 0 0 rgba(245, 215, 110, 0.70), 0 10px 30px rgba(212, 175, 55, 0.35); }
+      55%  { box-shadow: 0 0 0 16px rgba(245, 215, 110, 0.12), 0 0 44px 10px rgba(245, 215, 110, 0.75); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 215, 110, 0), 0 10px 30px rgba(212, 175, 55, 0.35); }
+    }
+
+    /* Delivery */
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .delivery-card {
+      padding: 30px 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      background: linear-gradient(160deg, rgba(18, 80, 60, 0.45) 0%, rgba(6, 35, 26, 0.75) 100%);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .delivery-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 22px rgba(212, 175, 55, 0.1);
+    }
+    .delivery-card .icon { font-size: 2.1rem; display: block; margin-bottom: 14px; }
+    .delivery-card h3 { color: var(--gold-light); margin-bottom: 8px; font-size: 1.1rem; }
+    .delivery-card p { color: var(--text-muted); font-size: 0.94rem; }
+    .delivery-note {
+      margin-top: 26px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      padding: 16px 20px;
+      border: 1px dashed rgba(212, 175, 55, 0.3);
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.05);
+    }
+    .delivery-note strong { color: var(--gold-light); }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+    .review {
+      background: linear-gradient(160deg, rgba(18, 80, 60, 0.5) 0%, rgba(6, 35, 26, 0.8) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 18px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .review:hover {
+      transform: translateY(-5px);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 22px rgba(212, 175, 55, 0.1);
+    }
+    .review-stars { color: var(--gold); letter-spacing: 3px; font-size: 1rem; }
+    .review-text { color: var(--text); font-size: 0.98rem; flex: 1; font-style: italic; line-height: 1.6; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #10261c; flex: 0 0 auto;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+    }
+    .review-name { font-weight: 700; color: #fff; font-size: 0.95rem; }
+    .review-role { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* WhatsApp floating button */
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #10261c;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.45), 0 0 0 1px rgba(245, 215, 110, 0.4) inset;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-float svg { width: 34px; height: 34px; }
+    .wa-float:hover { transform: scale(1.08); box-shadow: 0 14px 34px rgba(212, 175, 55, 0.7), 0 0 24px rgba(245, 215, 110, 0.5); }
+    .wa-float::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(245, 215, 110, 0.4);
+      animation: waPulse 2.4s ease-out infinite;
+    }
+    @keyframes waPulse {
+      0% { opacity: 0.8; transform: scale(0.9); }
+      100% { opacity: 0; transform: scale(1.5); }
+    }
+    .wa-label {
+      position: absolute;
+      right: 74px;
+      white-space: nowrap;
+      background: rgba(6, 35, 26, 0.95);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      opacity: 0;
+      transform: translateX(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .wa-float:hover .wa-label { opacity: 1; transform: translateX(0); }
+
+    @media (max-width: 700px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: span 1; }
+      .order-wrap { padding: 26px 18px; }
+      .nav { justify-content: center; }
+      .nav-links { justify-content: center; }
+      .wa-float { width: 56px; height: 56px; right: 16px; bottom: 16px; }
+      .wa-float svg { width: 30px; height: 30px; }
+      .wa-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">Аль-Фаида</a>
+      <nav class="nav-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#about">Почему мы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#order">Заказать</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Халяль · 100% натурально · Без сои</span>
+        <h1>Аль-Фаида: <span class="accent">Настоящий вкус без сои</span></h1>
+        <p class="subtitle">Собственное производство в Египте. Натуральные колбасы, сосиски и копчёная рыба — честный состав и настоящий вкус.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#order">Сделать заказ</a>
+          <a class="btn btn-outline" href="#catalog">Смотреть каталог</a>
+        </div>
+        <div class="hero-trust">
+          <span class="hero-stars">★★★★★</span>
+          <span>Нам доверяют семьи в Египте</span>
+          <span class="dot"></span>
+          <span>100% халяль · без сои</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider"></div></div>
+
+    <section id="catalog">
+      <div class="container">
+        <h2 class="section-title">Наш <span class="accent">каталог</span></h2>
+        <p class="section-sub">Выберите любимое — готовим из отборного мяса и рыбы, без сои и лишних добавок.</p>
+
+        <div class="catalog-grid">
+          <article class="product">
+            <div class="product-img placeholder" aria-label="Колбаса говяжья">
+              <span>🥩</span>
+            </div>
+            <div class="product-body">
+              <span class="product-tag">Колбасы</span>
+              <h3>Колбаса говяжья классическая</h3>
+              <p>Насыщенный мясной вкус из отборной говядины. Отлично для нарезки и завтрака.</p>
+              <div class="product-meta">
+                <span class="price">— EGP</span>
+                <span class="weight">за 1 кг</span>
+              </div>
+              <button class="btn-sm" data-product="Колбаса говяжья классическая">Заказать</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-img placeholder" aria-label="Колбаса пряная">
+              <span>🌶️</span>
+            </div>
+            <div class="product-body">
+              <span class="product-tag">Колбасы</span>
+              <h3>Колбаса пряная</h3>
+              <p>Яркий аромат специй и натурального мяса. Для тех, кто любит понасыщеннее.</p>
+              <div class="product-meta">
+                <span class="price">— EGP</span>
+                <span class="weight">за 1 кг</span>
+              </div>
+              <button class="btn-sm" data-product="Колбаса пряная">Заказать</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-img placeholder" aria-label="Сосиски молочные">
+              <span>🌭</span>
+            </div>
+            <div class="product-body">
+              <span class="product-tag">Сосиски</span>
+              <h3>Сосиски молочные</h3>
+              <p>Нежные и сочные, понравятся всей семье. Быстрый и вкусный перекус.</p>
+              <div class="product-meta">
+                <span class="price">— EGP</span>
+                <span class="weight">за 1 кг</span>
+              </div>
+              <button class="btn-sm" data-product="Сосиски молочные">Заказать</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-img placeholder" aria-label="Сосиски гриль">
+              <span>🔥</span>
+            </div>
+            <div class="product-body">
+              <span class="product-tag">Сосиски</span>
+              <h3>Сосиски гриль</h3>
+              <p>Плотные, отлично держат форму на гриле и сковороде. Настоящий мясной вкус.</p>
+              <div class="product-meta">
+                <span class="price">— EGP</span>
+                <span class="weight">за 1 кг</span>
+              </div>
+              <button class="btn-sm" data-product="Сосиски гриль">Заказать</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-img placeholder" aria-label="Рыба копчёная">
+              <span>🐟</span>
+            </div>
+            <div class="product-body">
+              <span class="product-tag">Копчёная рыба</span>
+              <h3>Рыба горячего копчения</h3>
+              <p>Золотистая корочка, нежная мякоть и насыщенный аромат натурального дыма.</p>
+              <div class="product-meta">
+                <span class="price">— EGP</span>
+                <span class="weight">за 1 кг</span>
+              </div>
+              <button class="btn-sm" data-product="Рыба горячего копчения">Заказать</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-img placeholder" aria-label="Рыба холодного копчения">
+              <span>✨</span>
+            </div>
+            <div class="product-body">
+              <span class="product-tag">Копчёная рыба</span>
+              <h3>Рыба холодного копчения</h3>
+              <p>Деликатная текстура и глубокий вкус. Идеально к столу и в подарок.</p>
+              <div class="product-meta">
+                <span class="price">— EGP</span>
+                <span class="weight">за 1 кг</span>
+              </div>
+              <button class="btn-sm" data-product="Рыба холодного копчения">Заказать</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="delivery">
+      <div class="container">
+        <h2 class="section-title">Доставка и <span class="accent">получение</span></h2>
+        <p class="section-sub">Свежая продукция приедет к вам охлаждённой и в аккуратной упаковке. Условия ниже — пример, точные цифры уточняйте при заказе.</p>
+
+        <div class="delivery-grid">
+          <div class="delivery-card">
+            <span class="icon">🚚</span>
+            <h3>Доставка по городу</h3>
+            <p>Привезём заказ до двери. Стоимость доставки — <strong>[уточнить]</strong>, при заказе от <strong>[сумма]</strong> — бесплатно.</p>
+          </div>
+          <div class="delivery-card">
+            <span class="icon">🏬</span>
+            <h3>Самовывоз</h3>
+            <p>Заберите заказ на нашей точке. Адрес: <strong>[укажите адрес]</strong>, работаем <strong>[часы работы]</strong>.</p>
+          </div>
+          <div class="delivery-card">
+            <span class="icon">🧊</span>
+            <h3>Свежесть в пути</h3>
+            <p>Вакуумная упаковка и охлаждение сохраняют вкус и свежесть продукта во время доставки.</p>
+          </div>
+          <div class="delivery-card">
+            <span class="icon">💬</span>
+            <h3>Заказ в один клик</h3>
+            <p>Оформите через форму или напишите в WhatsApp — соберём заказ и подтвердим удобное время.</p>
+          </div>
+        </div>
+
+        <div class="delivery-note">
+          🕒 <strong>Приём заказов:</strong> ежедневно, [часы]. Доставка по городу — [сроки]. Оплата наличными или переводом.
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">Почему <span class="accent">Аль-Фаида</span></h2>
+        <p class="section-sub">Мы делаем продукцию, которой доверяем сами и кормим свои семьи.</p>
+        <div class="features">
+          <div class="feature">
+            <span class="icon">🌿</span>
+            <h3>100% халяль</h3>
+            <p>Строгое соблюдение халяль-стандартов на каждом этапе производства.</p>
+          </div>
+          <div class="feature">
+            <span class="icon">🚫</span>
+            <h3>Без сои</h3>
+            <p>Только натуральное мясо и рыба — никаких заменителей и скрытых добавок.</p>
+          </div>
+          <div class="feature">
+            <span class="icon">🏭</span>
+            <h3>Свое производство</h3>
+            <p>Контролируем качество от подбора сырья до готового продукта.</p>
+          </div>
+          <div class="feature">
+            <span class="icon">📍</span>
+            <h3>Сделано в Египте</h3>
+            <p>Локальное производство и свежая продукция для наших покупателей.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <h2 class="section-title">Отзывы <span class="accent">покупателей</span></h2>
+        <p class="section-sub">Нам доверяют семьи — вот что говорят наши покупатели. (Примеры отзывов, скоро добавим реальные.)</p>
+
+        <div class="reviews-grid">
+          <div class="review">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">«Настоящий вкус без сои — берём постоянно. Дети в восторге от сосисок, а мы спокойны за состав!»</p>
+            <div class="review-author">
+              <span class="review-avatar">М</span>
+              <div>
+                <div class="review-name">Марина</div>
+                <div class="review-role">Каир</div>
+              </div>
+            </div>
+          </div>
+          <div class="review">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">«Копчёная рыба — просто объедение. Свежая, ароматная, в золотистой корочке. Как надо!»</p>
+            <div class="review-author">
+              <span class="review-avatar">А</span>
+              <div>
+                <div class="review-name">Ахмед</div>
+                <div class="review-role">Александрия</div>
+              </div>
+            </div>
+          </div>
+          <div class="review">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">«Заказываем всей семьёй — довольны и качеством, и доставкой. Всё приезжает свежим и вовремя.»</p>
+            <div class="review-author">
+              <span class="review-avatar">О</span>
+              <div>
+                <div class="review-name">Ольга</div>
+                <div class="review-role">Каир</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">Частые <span class="accent">вопросы</span></h2>
+        <p class="section-sub">Коротко о главном — чтобы заказывать было спокойно и уверенно.</p>
+        <div class="faq-wrap">
+          <details class="faq-item">
+            <summary>Продукция действительно халяль?</summary>
+            <p>Да. Мы соблюдаем халяль-стандарты на всех этапах: подбор сырья, производство и упаковка. Сертификат предоставим по запросу.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Почему без сои?</summary>
+            <p>В составе только натуральное мясо и рыба — никаких соевых заменителей и скрытых добавок. Честный вкус, который вы почувствуете.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как и когда работает доставка?</summary>
+            <p>Доставляем по городу в течение [сроки]. Стоимость и условия — в разделе «Доставка». Точное время подтверждаем при заказе.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно оплатить при получении?</summary>
+            <p>Да — наличными курьеру или переводом. Способ оплаты уточните при подтверждении заказа.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как оформить заказ?</summary>
+            <p>Заполните форму на сайте или напишите в WhatsApp или Telegram — мы соберём заказ и подтвердим детали.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="container">
+        <h2 class="section-title">Оформить <span class="accent">заказ</span></h2>
+        <p class="section-sub">Заполните форму — мы откроем Telegram с готовым сообщением для @ilbra45.</p>
+
+        <div class="order-wrap">
+          <form id="orderForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Ваше имя</label>
+                <input type="text" id="name" name="name" placeholder="Например: Ахмед" required>
+              </div>
+              <div class="field">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" placeholder="+20 ..." required>
+              </div>
+              <div class="field full">
+                <label for="product">Что хотите заказать</label>
+                <select id="product" name="product" required>
+                  <option value="">Выберите товар</option>
+                  <option>Колбаса говяжья классическая</option>
+                  <option>Колбаса пряная</option>
+                  <option>Сосиски молочные</option>
+                  <option>Сосиски гриль</option>
+                  <option>Рыба горячего копчения</option>
+                  <option>Рыба холодного копчения</option>
+                  <option>Другое (укажу в комментарии)</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="comment">Комментарий к заказу</label>
+                <textarea id="comment" name="comment" placeholder="Количество, адрес, удобное время..."></textarea>
+              </div>
+            </div>
+            <div class="form-error" id="formError"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Отправить в Telegram</button>
+            </div>
+            <p class="form-note">Нажимая кнопку, вы перейдёте в Telegram с готовым текстом заказа.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="brand">Аль-Фаида</div>
+      <p>Натуральные халяльные колбасы, сосиски и копчёная рыба</p>
+      <div class="contacts">
+        <a href="https://t.me/ilbra45" target="_blank" rel="noopener">Telegram: @ilbra45</a>
+        <a href="https://wa.me/201000000000" target="_blank" rel="noopener">WhatsApp</a>
+        <span>Египет</span>
+      </div>
+      <div class="copy">© 2026 Аль-Фаида. Все права защищены.</div>
+    </div>
+  </footer>
+
+  <a class="wa-float" id="waFloat" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+    <span class="wa-label">Написать в WhatsApp</span>
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16.003 3C9.383 3 4.003 8.38 4.003 15c0 2.115.553 4.09 1.52 5.81L4 29l8.36-1.49A11.94 11.94 0 0 0 16.003 27C22.623 27 28 21.62 28 15S22.623 3 16.003 3zm0 21.6c-1.86 0-3.6-.5-5.1-1.37l-.37-.22-4.96.88.9-4.63-.24-.38A9.55 9.55 0 0 1 6.4 15c0-5.3 4.3-9.6 9.6-9.6 5.3 0 9.6 4.3 9.6 9.6s-4.3 9.6-9.6 9.6zm5.3-7.17c-.29-.14-1.72-.85-1.98-.95-.27-.1-.46-.14-.66.15-.19.28-.75.95-.92 1.14-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.6-2-.17-.29-.02-.44.12-.59.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.2.05-.37-.02-.51-.08-.14-.66-1.58-.9-2.17-.24-.57-.48-.49-.66-.5h-.56c-.2 0-.51.07-.78.36-.27.29-1.02 1-1.02 2.43 0 1.43 1.05 2.82 1.19 3.01.14.19 2.06 3.15 5 4.41.7.3 1.24.48 1.67.62.7.22 1.34.19 1.84.12.56-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.33z"/>
+    </svg>
+  </a>
+
+  <script>
+    (function () {
+      var form = document.getElementById('orderForm');
+      var nameInput = document.getElementById('name');
+      var phoneInput = document.getElementById('phone');
+      var productInput = document.getElementById('product');
+      var commentInput = document.getElementById('comment');
+      var errorEl = document.getElementById('formError');
+
+      document.querySelectorAll('.btn, .btn-sm, .wa-float').forEach(function (el) {
+        el.addEventListener('click', function () {
+          el.classList.remove('pressed');
+          void el.offsetWidth;
+          el.classList.add('pressed');
+          setTimeout(function () { el.classList.remove('pressed'); }, 650);
+        });
+      });
+
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        var revealTargets = document.querySelectorAll('.section-title, .section-sub, .catalog-grid, .features, .delivery-grid, .reviews-grid, .faq-wrap, .order-wrap, .hero-trust');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealTargets.forEach(function (t) {
+          t.classList.add('reveal');
+          io.observe(t);
+        });
+      }
+
+      document.querySelectorAll('[data-product]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          productInput.value = btn.getAttribute('data-product');
+          document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(function () { nameInput.focus(); }, 350);
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorEl.textContent = '';
+
+        var name = nameInput.value.trim();
+        var phone = phoneInput.value.trim();
+        var product = productInput.value.trim();
+        var comment = commentInput.value.trim();
+
+        if (!name || !phone || !product) {
+          errorEl.textContent = 'Пожалуйста, заполните имя, телефон и выберите товар.';
+          return;
+        }
+
+        var message = 'Здравствуйте! Хочу сделать заказ в "Аль-Фаида".\n\n'
+          + 'Имя: ' + name + '\n'
+          + 'Телефон: ' + phone + '\n'
+          + 'Товар: ' + product + '\n'
+          + 'Комментарий: ' + (comment || '-');
+
+        var url = 'https://t.me/ilbra45?text=' + encodeURIComponent(message);
+        window.open(url, '_blank');
+      });
+    })();
+  </script>
+</body>
+</html>
