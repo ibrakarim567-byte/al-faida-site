@@ -5,91 +5,147 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Аль-Фаида — Халяльные колбасы, сосиски и копчёная рыба</title>
   <meta name="description" content="Аль-Фаида — натуральная халяльная продукция без сои. Колбасы, сосиски, копчёная рыба. Собственное производство в Египте.">
+  <link rel="preload" as="image" href="assets/products/hero-card.jpg" fetchpriority="high">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* =========================
+       ЭТАП 3. ДИЗАЙН-СИСТЕМА
+       ========================= */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --green-dark: #06231a;
-      --green: #0b3628;
-      --green-mid: #0f4535;
-      --green-light: #12503c;
+      /* Цвета */
+      --green-950: #041712;
+      --green-900: #06231a;
+      --green-800: #0b3628;
+      --green-700: #0f4535;
+      --green-600: #12503c;
       --gold: #d4af37;
       --gold-light: #f5d76e;
-      --text: #f3f0e6;
-      --text-muted: #b9c4b8;
+      --gold-pale: #fde9a6;
+      --cream: #f3f0e6;
+      --muted: #b9c4b8;
       --danger: #ff8a8a;
+
+      /* Поверхности */
+      --surface: linear-gradient(180deg, rgba(24, 78, 60, 0.72) 0%, rgba(8, 38, 29, 0.92) 100%);
+      --surface-solid: #0d3a2c;
+      --surface-soft: rgba(10, 44, 34, 0.55);
+
+      /* Тени (многослойные) */
+      --shadow-rest:
+        0 1px 2px rgba(0,0,0,0.25),
+        0 6px 16px rgba(0,0,0,0.28),
+        0 18px 40px rgba(0,0,0,0.35);
+      --shadow-float:
+        0 2px 4px rgba(0,0,0,0.22),
+        0 12px 28px rgba(0,0,0,0.32),
+        0 28px 60px rgba(0,0,0,0.42),
+        0 0 0 1px rgba(245, 215, 110, 0.18);
+      --shadow-press:
+        0 1px 2px rgba(0,0,0,0.28),
+        0 4px 10px rgba(0,0,0,0.25),
+        inset 0 2px 6px rgba(0,0,0,0.25);
+
+      /* Подсветка / свечение */
+      --glow-gold: 0 0 0 1px rgba(245,215,110,0.35), 0 0 28px rgba(212,175,55,0.22);
+      --glow-gold-strong: 0 0 0 1px rgba(245,215,110,0.55), 0 0 40px rgba(245,215,110,0.30);
+      --border: rgba(212, 175, 55, 0.22);
+      --border-lit: rgba(245, 215, 110, 0.75);
+
+      /* Радиусы / переходы */
+      --radius: 20px;
+      --radius-sm: 12px;
+      --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --t-fast: 180ms;
+      --t-med: 320ms;
+
+      /* Типографика */
       --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
       --font-display: "Georgia", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
     }
+
     html { scroll-behavior: smooth; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 0%, var(--green-light) 0%, var(--green) 45%, var(--green-dark) 100%);
-      color: var(--text);
+      background: radial-gradient(ellipse 80% 50% at 50% -5%, #1a5c44 0%, var(--green-800) 40%, var(--green-950) 100%);
+      color: var(--cream);
       font-family: var(--font-body);
       font-size: 17px;
-      line-height: 1.6;
+      line-height: 1.65;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(600px 300px at 15% 20%, rgba(212,175,55,0.07), transparent 70%),
+        radial-gradient(500px 260px at 85% 60%, rgba(245,215,110,0.05), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
+    button { font: inherit; }
 
-    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
 
     /* Header */
     header {
-      padding: 18px 0;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
       position: sticky;
       top: 0;
-      background: rgba(6, 35, 26, 0.92);
-      backdrop-filter: blur(10px);
-      z-index: 20;
+      background: rgba(6, 35, 26, 0.88);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      z-index: 50;
     }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .brand {
       font-family: var(--font-display);
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 700;
       color: var(--gold);
       letter-spacing: 0.5px;
       text-decoration: none;
+      text-shadow: 0 0 30px rgba(212,175,55,0.15);
     }
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-    .nav-links a { text-decoration: none; transition: color 0.2s; }
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a { text-decoration: none; transition: color var(--t-fast); position: relative; }
     .nav-links a:hover { color: var(--gold-light); }
 
     /* Hero */
     .hero {
-      padding: 72px 0 56px;
-      text-align: center;
+      position: relative;
+      padding: 56px 0 40px;
+      overflow: clip;
     }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-copy { text-align: left; }
     .badge {
       display: inline-block;
-      padding: 8px 20px;
-      border: 1px solid var(--gold);
+      padding: 9px 20px;
+      border: 1px solid rgba(245,215,110,0.55);
       border-radius: 50px;
       color: var(--gold-light);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       background: rgba(212, 175, 55, 0.08);
+      box-shadow: 0 0 24px rgba(212,175,55,0.08), inset 0 1px 0 rgba(255,255,255,0.08);
     }
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-size: clamp(2.2rem, 5.2vw, 4.2rem);
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.5px;
@@ -98,61 +154,166 @@
     }
     .accent {
       color: var(--gold);
-      background: linear-gradient(120deg, var(--gold) 0%, var(--gold-light) 100%);
+      background: linear-gradient(120deg, var(--gold) 0%, var(--gold-pale) 45%, var(--gold) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .subtitle {
-      font-size: clamp(1rem, 2.8vw, 1.3rem);
-      color: var(--text-muted);
-      max-width: 58ch;
-      margin: 0 auto 28px;
+      font-size: clamp(1rem, 2.4vw, 1.22rem);
+      color: var(--muted);
+      max-width: 54ch;
+      margin: 0 0 28px;
       text-wrap: pretty;
     }
-    .hero-actions {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* Кнопки (объём + свечение) */
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       padding: 16px 34px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       border-radius: 60px;
       text-decoration: none;
-      border: none;
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      position: relative;
+      transition: transform var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out), background var(--t-med) var(--ease-out), filter var(--t-med) var(--ease-out);
       font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      will-change: transform;
     }
     .btn-primary {
       color: #10261c;
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35);
+      background: linear-gradient(180deg, #fde68a 0%, var(--gold-light) 28%, var(--gold) 100%);
+      box-shadow:
+        0 1px 2px rgba(0,0,0,0.2),
+        0 8px 20px rgba(212,175,55,0.35),
+        0 18px 36px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.65),
+        inset 0 -2px 0 rgba(0,0,0,0.12);
+      border-color: rgba(255,235,170,0.55);
     }
-    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(212, 175, 55, 0.55); }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 2px 4px rgba(0,0,0,0.2),
+        0 12px 28px rgba(212,175,55,0.45),
+        0 24px 44px rgba(0,0,0,0.3),
+        0 0 28px rgba(245,215,110,0.28),
+        inset 0 1px 0 rgba(255,255,255,0.72),
+        inset 0 -2px 0 rgba(0,0,0,0.12);
+      filter: saturate(1.05);
+    }
+    .btn-primary:active {
+      transform: translateY(2px) scale(0.985);
+      box-shadow:
+        0 1px 2px rgba(0,0,0,0.25),
+        0 4px 10px rgba(212,175,55,0.25),
+        inset 0 3px 8px rgba(0,0,0,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.35);
+      transition-duration: 120ms;
+    }
     .btn-outline {
       color: var(--gold-light);
-      background: transparent;
-      border: 1px solid rgba(212, 175, 55, 0.6);
+      background: rgba(212,175,55,0.04);
+      border: 1px solid rgba(212,175,55,0.55);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.08);
     }
-    .btn-outline:hover { background: rgba(212, 175, 55, 0.1); transform: translateY(-2px); }
+    .btn-outline:hover {
+      background: rgba(212,175,55,0.1);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.24), 0 0 20px rgba(212,175,55,0.12), inset 0 1px 0 rgba(255,255,255,0.1);
+      border-color: rgba(245,215,110,0.8);
+    }
+    .btn-outline:active {
+      transform: translateY(1px) scale(0.985);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2), inset 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .btn:focus-visible, .btn-sm:focus-visible, .faq-item summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
+    }
+
+    /* Hero image (выбранное фото #2) */
+    .hero-media {
+      position: relative;
+      border-radius: 28px;
+      padding: 10px;
+      background: linear-gradient(180deg, rgba(245,215,110,0.28), rgba(212,175,55,0.06) 35%, rgba(0,0,0,0.2));
+      box-shadow: var(--shadow-float), 0 0 60px rgba(212,175,55,0.10);
+      transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+      transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+    }
+    .hero-media:hover {
+      transform: perspective(1200px) rotateY(-2deg) rotateX(1deg) translateY(-4px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2), 0 20px 44px rgba(0,0,0,0.38), 0 40px 80px rgba(0,0,0,0.35), 0 0 70px rgba(212,175,55,0.14);
+    }
+    .hero-media-inner {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(245,215,110,0.35);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .hero-media-inner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,40,30,0.05) 0%, rgba(6,30,22,0.18) 60%, rgba(4,20,15,0.45) 100%);
+      pointer-events: none;
+    }
+    .hero-media img {
+      width: 100%;
+      height: clamp(280px, 38vw, 480px);
+      object-fit: cover;
+      filter: saturate(0.88) contrast(1.05) brightness(0.92);
+      transition: transform 0.8s var(--ease-out), filter 0.8s var(--ease-out);
+    }
+    .hero-media:hover img { transform: scale(1.02); filter: saturate(0.95) contrast(1.06) brightness(0.96); }
+    .hero-badge-float {
+      position: absolute;
+      left: 28px;
+      bottom: 28px;
+      z-index: 2;
+      background: rgba(6, 35, 26, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(245,215,110,0.4);
+      color: var(--gold-light);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .hero-trust {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .hero-stars { color: var(--gold); letter-spacing: 2px; font-size: 1rem; }
+    .hero-trust .dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(212, 175, 55, 0.55); }
 
     .divider {
-      width: 90px;
-      height: 3px;
+      width: 90px; height: 3px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
       border-radius: 3px;
       margin: 0 auto 48px;
     }
 
     /* Section */
-    section { padding: 56px 0; }
+    section { padding: 58px 0; position: relative; }
     .section-title {
       text-align: center;
       font-family: var(--font-display);
@@ -165,87 +326,191 @@
     }
     .section-sub {
       text-align: center;
-      color: var(--text-muted);
-      max-width: 60ch;
-      margin: 0 auto 40px;
+      color: var(--muted);
+      max-width: 62ch;
+      margin: 0 auto 42px;
       font-size: 1.02rem;
       text-wrap: pretty;
     }
 
-    /* Catalog */
+    /* =========================
+       КАРТОЧКИ ТОВАРОВ (парящие)
+       ========================= */
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      align-items: stretch;
     }
     .product {
-      background: linear-gradient(160deg, rgba(18, 80, 60, 0.6) 0%, rgba(6, 35, 26, 0.85) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
       overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       display: flex;
       flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-rest), inset 0 1px 0 rgba(255,255,255,0.08);
+      transform: translateY(0) perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1);
+      transition: transform var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out), border-color var(--t-med) var(--ease-out);
+      will-change: transform;
+      transform-style: preserve-3d;
+      -webkit-tap-highlight-color: transparent;
     }
-    .product:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold);
-      box-shadow: 0 18px 44px rgba(0,0,0,0.4), 0 0 24px rgba(212,175,55,0.12);
+    /* тонкая подсвеченная граница */
+    .product::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(160deg, rgba(245,215,110,0.55) 0%, rgba(245,215,110,0.05) 30%, rgba(245,215,110,0.0) 55%, rgba(245,215,110,0.25) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.6;
+      transition: opacity var(--t-med) var(--ease-out);
+    }
+    /* световое пятно (следует за курсором через --mx/--my) */
+    .product::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 30%), rgba(245,215,110,0.18), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--t-med) var(--ease-out);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Hover (только устройства с мышью) */
+    @media (hover: hover) and (pointer: fine) {
+      .product:hover {
+        transform: translateY(-10px) perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.01);
+        box-shadow: var(--shadow-float), var(--glow-gold);
+        border-color: rgba(245,215,110,0.45);
+      }
+      .product:hover::before { opacity: 1; }
+      .product:hover::after { opacity: 1; }
+      .product:hover .product-img { transform: scale(1.045); filter: saturate(0.95) contrast(1.06) brightness(0.98); }
+    }
+
+    /* Нажатие / погружение (все устройства, включая touch) */
+    .product:active {
+      transform: translateY(-2px) scale(0.985);
+      box-shadow: var(--shadow-press), 0 0 0 1px rgba(245,215,110,0.3);
+      transition-duration: 120ms;
+    }
+    .product.is-pressed {
+      transform: translateY(-2px) scale(0.985) !important;
+      box-shadow: var(--shadow-press), 0 0 0 1px rgba(245,215,110,0.3) !important;
+      transition-duration: 120ms;
+    }
+
+    .product-media {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+      background: #122f24;
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+    }
+    .product-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.0) 40%, rgba(6,28,22,0.45) 100%);
+      pointer-events: none;
     }
     .product-img {
       width: 100%;
-      height: 200px;
+      height: 100%;
       object-fit: cover;
+      filter: saturate(0.82) contrast(1.04) brightness(0.92);
+      transition: transform 0.7s var(--ease-out), filter 0.7s var(--ease-out);
       display: block;
-      background: #0a2f23;
     }
-    .product-img.placeholder {
+    /* Заглушка "нет фото" */
+    .product-media.placeholder {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 4rem;
-      background: linear-gradient(135deg, #124233 0%, #0a2a20 100%);
-      border-bottom: 1px solid rgba(212,175,55,0.15);
+      background:
+        radial-gradient(120px 90px at 50% 40%, rgba(245,215,110,0.16), transparent 70%),
+        linear-gradient(180deg, #163d31 0%, #0a251d 100%);
     }
-    .product-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .ph-inner {
+      text-align: center;
+      color: rgba(243,240,230,0.72);
+      padding: 20px;
+      transition: transform 0.5s var(--ease-out);
+    }
+    .ph-inner span { display: block; font-size: 3.4rem; margin-bottom: 10px; filter: grayscale(0.1); }
+    .ph-inner small {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      border: 1px solid rgba(245,215,110,0.28);
+      padding: 6px 10px;
+      border-radius: 20px;
+      color: var(--gold-light);
+      background: rgba(212,175,55,0.06);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .product:hover .ph-inner { transform: translateY(-4px) scale(1.02); }
+    }
+
+    .product-body { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; position: relative; z-index: 2; }
     .product-tag {
       display: inline-block;
       align-self: flex-start;
-      font-size: 0.72rem;
-      letter-spacing: 1.5px;
+      font-size: 0.7rem;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--gold-light);
-      background: rgba(212,175,55,0.12);
-      padding: 4px 10px;
+      background: rgba(212,175,55,0.1);
+      border: 1px solid rgba(212,175,55,0.18);
+      padding: 5px 10px;
       border-radius: 20px;
     }
-    .product h3 { font-size: 1.25rem; color: #fff; }
-    .product p { color: var(--text-muted); font-size: 0.95rem; flex: 1; }
-    .product-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 6px;
-      flex-wrap: wrap;
-    }
-    .price { font-size: 1.2rem; font-weight: 800; color: var(--gold); }
-    .weight { font-size: 0.85rem; color: var(--text-muted); }
+    .product h3 { font-size: 1.28rem; color: #fff; line-height: 1.25; font-family: var(--font-display); letter-spacing: -0.2px; }
+    .product p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+    .product-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 6px; flex-wrap: wrap; }
+    .price { font-size: 1.25rem; font-weight: 800; color: var(--gold); text-shadow: 0 0 24px rgba(212,175,55,0.12); }
+    .weight { font-size: 0.85rem; color: var(--muted); }
+
     .btn-sm {
-      padding: 10px 20px;
+      align-self: flex-start;
+      margin-top: 6px;
+      padding: 11px 22px;
       font-size: 0.9rem;
       font-weight: 700;
       border-radius: 40px;
-      border: 1px solid rgba(212,175,55,0.6);
-      background: transparent;
+      border: 1px solid rgba(212,175,55,0.55);
+      background: rgba(212,175,55,0.04);
       color: var(--gold-light);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
       font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.08);
     }
-    .btn-sm:hover { background: rgba(212,175,55,0.15); }
+    .btn-sm:hover {
+      background: rgba(212,175,55,0.14);
+      border-color: rgba(245,215,110,0.75);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2), 0 0 16px rgba(212,175,55,0.12);
+    }
+    .btn-sm:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.18), inset 0 2px 5px rgba(0,0,0,0.18);
+    }
 
-    /* Features */
+    /* =========================
+       Почему мы / Доставка / Отзывы (не стеклянные)
+       ========================= */
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -254,99 +519,103 @@
     }
     .feature {
       text-align: center;
-      padding: 28px 18px;
-      border: 1px solid rgba(212,175,55,0.15);
-      border-radius: 16px;
-      background: rgba(6,35,26,0.35);
+      padding: 30px 20px;
+      border: 1px solid rgba(212,175,55,0.16);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(18,72,54,0.42) 0%, rgba(8,36,27,0.7) 100%);
+      box-shadow: var(--shadow-rest), inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: transform var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out), border-color var(--t-med) var(--ease-out);
     }
-    .feature .icon { font-size: 2rem; margin-bottom: 12px; display: block; }
-    .feature h3 { color: var(--gold-light); margin-bottom: 8px; font-size: 1.05rem; }
-    .feature p { color: var(--text-muted); font-size: 0.92rem; }
+    .feature .icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+    .feature h3 { color: var(--gold-light); margin-bottom: 8px; font-size: 1.06rem; }
+    .feature p { color: var(--muted); font-size: 0.93rem; }
 
-    /* Order form */
-    .order-wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      background: linear-gradient(160deg, rgba(18, 80, 60, 0.55) 0%, rgba(6, 35, 26, 0.8) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      border-radius: 24px;
-      padding: 36px 28px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-    }
-    .form-grid {
+    .delivery-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
     }
-    .field { display: flex; flex-direction: column; gap: 8px; text-align: left; }
-    .field.full { grid-column: 1 / -1; }
-    label { font-size: 0.9rem; color: #e6e2d6; font-weight: 600; }
-    input, select, textarea {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(212,175,55,0.28);
-      background: rgba(3, 20, 15, 0.55);
-      color: var(--text);
-      font-size: 1rem;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+    .delivery-card {
+      padding: 30px 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      background: linear-gradient(180deg, rgba(18,72,54,0.5) 0%, rgba(8,36,27,0.78) 100%);
+      box-shadow: var(--shadow-rest), inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: transform var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out), border-color var(--t-med) var(--ease-out);
     }
-    input::placeholder, textarea::placeholder { color: #7f8f86; }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212,175,55,0.12);
-    }
-    select option { background: #0b3628; color: #f3f0e6; }
-    textarea { min-height: 110px; resize: vertical; }
-    .form-note {
-      margin-top: 16px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .delivery-card .icon { font-size: 2.1rem; display: block; margin-bottom: 14px; }
+    .delivery-card h3 { color: var(--gold-light); margin-bottom: 8px; font-size: 1.1rem; }
+    .delivery-card p { color: var(--muted); font-size: 0.94rem; }
+    .delivery-note {
+      margin-top: 26px;
       text-align: center;
-    }
-    .form-actions { margin-top: 24px; text-align: center; }
-    .form-actions .btn { min-width: 260px; justify-content: center; }
-    .form-error { color: var(--danger); font-size: 0.9rem; margin-top: 12px; text-align: center; min-height: 1.2em; }
-
-    /* Footer */
-    footer {
-      padding: 40px 0 32px;
-      border-top: 1px solid rgba(212,175,55,0.18);
-      text-align: center;
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 0.92rem;
+      padding: 16px 20px;
+      border: 1px dashed rgba(212, 175, 55, 0.32);
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.05);
     }
-    footer .brand { display: inline-block; margin-bottom: 10px; }
-    footer .contacts { margin-top: 10px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
-    footer .contacts a { color: var(--gold-light); text-decoration: none; }
-    footer .copy { margin-top: 20px; font-size: 0.82rem; color: rgba(185,196,184,0.6); }
+    .delivery-note strong { color: var(--gold-light); }
 
-    /* Hero trust */
-    .hero-trust {
-      margin-top: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-      color: var(--text-muted);
+    @media (hover: hover) and (pointer: fine) {
+      .feature:hover, .delivery-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(245,215,110,0.38);
+        box-shadow: var(--shadow-float);
+      }
     }
-    .hero-stars { color: var(--gold); letter-spacing: 2px; font-size: 1rem; }
-    .hero-trust .dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(212, 175, 55, 0.5); }
+    .feature:active, .delivery-card:active { transform: translateY(-2px) scale(0.99); transition-duration: 120ms; }
+
+    /* Отзывы */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+    .review {
+      background: linear-gradient(180deg, rgba(18,72,54,0.52) 0%, rgba(8,36,27,0.82) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 18px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-rest), inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: transform var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out), border-color var(--t-med) var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .review:hover {
+        transform: translateY(-6px);
+        border-color: rgba(245,215,110,0.38);
+        box-shadow: var(--shadow-float);
+      }
+    }
+    .review:active { transform: translateY(-2px) scale(0.99); transition-duration: 120ms; }
+    .review-stars { color: var(--gold); letter-spacing: 3px; font-size: 1rem; }
+    .review-text { color: var(--cream); font-size: 0.98rem; flex: 1; font-style: italic; line-height: 1.65; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #10261c; flex: 0 0 auto;
+      background: linear-gradient(180deg, #fde68a 0%, var(--gold) 100%);
+      box-shadow: 0 4px 10px rgba(212,175,55,0.3), inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+    .review-name { font-weight: 700; color: #fff; font-size: 0.95rem; }
+    .review-role { font-size: 0.8rem; color: var(--muted); }
 
     /* FAQ */
-    .faq-wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-wrap { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
     .faq-item {
       border: 1px solid rgba(212, 175, 55, 0.2);
       border-radius: 14px;
-      background: rgba(6, 35, 26, 0.4);
+      background: rgba(8, 36, 27, 0.55);
       overflow: hidden;
-      transition: border-color 0.25s ease, background 0.25s ease;
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     }
-    .faq-item[open] { border-color: rgba(212, 175, 55, 0.5); background: rgba(18, 80, 60, 0.35); }
+    .faq-item[open] { border-color: rgba(212, 175, 55, 0.45); background: rgba(18, 72, 54, 0.4); box-shadow: 0 8px 20px rgba(0,0,0,0.18); }
     .faq-item summary {
       cursor: pointer;
       list-style: none;
@@ -366,101 +635,67 @@
       font-size: 1.4rem;
       line-height: 1;
       transition: transform 0.25s ease;
+      flex: 0 0 auto;
     }
     .faq-item[open] summary::after { transform: rotate(45deg); }
-    .faq-item p { padding: 0 24px 22px; color: var(--text-muted); font-size: 0.96rem; }
+    .faq-item p { padding: 0 24px 22px; color: var(--muted); font-size: 0.96rem; }
 
-    /* Scroll reveal */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.in { opacity: 1; transform: none; }
+    /* Форма */
+    .order-wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(18, 72, 54, 0.62) 0%, rgba(8, 36, 27, 0.88) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow-float), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 0.9rem; color: #e6e2d6; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(212,175,55,0.28);
+      background: rgba(3, 18, 14, 0.55);
+      color: var(--cream);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+    }
+    input::placeholder, textarea::placeholder { color: #7f8f86; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.12), inset 0 2px 5px rgba(0,0,0,0.12);
+      background: rgba(3, 22, 16, 0.75);
+    }
+    select option { background: #0b3628; color: #f3f0e6; }
+    textarea { min-height: 110px; resize: vertical; }
+    .form-note { margin-top: 16px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+    .form-actions { margin-top: 24px; text-align: center; }
+    .form-actions .btn { min-width: 260px; justify-content: center; }
+    .form-error { color: var(--danger); font-size: 0.9rem; margin-top: 12px; text-align: center; min-height: 1.2em; }
 
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      html { scroll-behavior: auto; }
-      .wa-float::before { animation: none; }
-    }
-
-    /* Golden press glow */
-    .btn:active, .btn-sm:active, .wa-float:active {
-      transform: scale(0.96);
-      box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.30), 0 0 30px 6px rgba(245, 215, 110, 0.65) !important;
-    }
-    .btn.pressed, .btn-sm.pressed, .wa-float.pressed {
-      animation: goldPress 0.6s ease;
-    }
-    @keyframes goldPress {
-      0%   { box-shadow: 0 0 0 0 rgba(245, 215, 110, 0.70), 0 10px 30px rgba(212, 175, 55, 0.35); }
-      55%  { box-shadow: 0 0 0 16px rgba(245, 215, 110, 0.12), 0 0 44px 10px rgba(245, 215, 110, 0.75); }
-      100% { box-shadow: 0 0 0 0 rgba(245, 215, 110, 0), 0 10px 30px rgba(212, 175, 55, 0.35); }
-    }
-
-    /* Delivery */
-    .delivery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-    .delivery-card {
-      padding: 30px 24px;
-      border-radius: 18px;
-      border: 1px solid rgba(212, 175, 55, 0.18);
-      background: linear-gradient(160deg, rgba(18, 80, 60, 0.45) 0%, rgba(6, 35, 26, 0.75) 100%);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .delivery-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(212, 175, 55, 0.55);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 22px rgba(212, 175, 55, 0.1);
-    }
-    .delivery-card .icon { font-size: 2.1rem; display: block; margin-bottom: 14px; }
-    .delivery-card h3 { color: var(--gold-light); margin-bottom: 8px; font-size: 1.1rem; }
-    .delivery-card p { color: var(--text-muted); font-size: 0.94rem; }
-    .delivery-note {
-      margin-top: 26px;
+    /* Footer */
+    footer {
+      padding: 44px 0 34px;
+      border-top: 1px solid rgba(212,175,55,0.18);
       text-align: center;
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 0.92rem;
-      padding: 16px 20px;
-      border: 1px dashed rgba(212, 175, 55, 0.3);
-      border-radius: 14px;
-      background: rgba(212, 175, 55, 0.05);
+      position: relative;
+      z-index: 1;
     }
-    .delivery-note strong { color: var(--gold-light); }
+    footer .brand { display: inline-block; margin-bottom: 10px; }
+    footer .contacts { margin-top: 12px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    footer .contacts a { color: var(--gold-light); text-decoration: none; }
+    footer .copy { margin-top: 22px; font-size: 0.82rem; color: rgba(185,196,184,0.62); }
 
-    /* Reviews */
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 20px;
-    }
-    .review {
-      background: linear-gradient(160deg, rgba(18, 80, 60, 0.5) 0%, rgba(6, 35, 26, 0.8) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.18);
-      border-radius: 18px;
-      padding: 26px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .review:hover {
-      transform: translateY(-5px);
-      border-color: rgba(212, 175, 55, 0.55);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 22px rgba(212, 175, 55, 0.1);
-    }
-    .review-stars { color: var(--gold); letter-spacing: 3px; font-size: 1rem; }
-    .review-text { color: var(--text); font-size: 0.98rem; flex: 1; font-style: italic; line-height: 1.6; }
-    .review-author { display: flex; align-items: center; gap: 12px; }
-    .review-avatar {
-      width: 44px; height: 44px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; color: #10261c; flex: 0 0 auto;
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-    }
-    .review-name { font-weight: 700; color: #fff; font-size: 0.95rem; }
-    .review-role { font-size: 0.8rem; color: var(--text-muted); }
-
-    /* WhatsApp floating button */
+    /* WhatsApp */
     .wa-float {
       position: fixed;
       right: 20px;
@@ -472,36 +707,39 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      background: linear-gradient(180deg, #fde68a 0%, var(--gold) 100%);
       color: #10261c;
-      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.45), 0 0 0 1px rgba(245, 215, 110, 0.4) inset;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.45), 0 0 0 1px rgba(245, 215, 110, 0.5) inset, inset 0 1px 0 rgba(255,255,255,0.6);
       text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
     }
-    .wa-float svg { width: 34px; height: 34px; }
-    .wa-float:hover { transform: scale(1.08); box-shadow: 0 14px 34px rgba(212, 175, 55, 0.7), 0 0 24px rgba(245, 215, 110, 0.5); }
+    .wa-float svg { width: 32px; height: 32px; }
+    .wa-float:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 16px 36px rgba(212, 175, 55, 0.55), 0 0 26px rgba(245, 215, 110, 0.35), 0 0 0 1px rgba(245, 215, 110, 0.6) inset; }
+    .wa-float:active { transform: translateY(1px) scale(0.96); box-shadow: 0 4px 12px rgba(212,175,55,0.35), inset 0 3px 8px rgba(0,0,0,0.18); }
     .wa-float::before {
       content: "";
       position: absolute;
       inset: -4px;
       border-radius: 50%;
-      border: 2px solid rgba(245, 215, 110, 0.4);
-      animation: waPulse 2.4s ease-out infinite;
+      border: 2px solid rgba(245, 215, 110, 0.45);
+      animation: waPulse 2.6s ease-out infinite;
     }
     @keyframes waPulse {
-      0% { opacity: 0.8; transform: scale(0.9); }
-      100% { opacity: 0; transform: scale(1.5); }
+      0% { opacity: 0.8; transform: scale(0.92); }
+      100% { opacity: 0; transform: scale(1.55); }
     }
     .wa-label {
       position: absolute;
       right: 74px;
       white-space: nowrap;
-      background: rgba(6, 35, 26, 0.95);
+      background: rgba(6, 35, 26, 0.94);
       border: 1px solid rgba(212, 175, 55, 0.4);
       color: var(--gold-light);
       font-size: 0.82rem;
       padding: 8px 14px;
       border-radius: 10px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.28);
       opacity: 0;
       transform: translateX(8px);
       pointer-events: none;
@@ -509,15 +747,79 @@
     }
     .wa-float:hover .wa-label { opacity: 1; transform: translateX(0); }
 
+    /* =========================
+       АНИМАЦИИ / REVEAL / MOBILE
+       ========================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* лёгкий параллакс-фон (только desktop) */
+    .ambient {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(10px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.75;
+    }
+    .ambient-a {
+      width: 260px; height: 260px;
+      right: -40px; top: 20px;
+      background: radial-gradient(circle at 30% 30%, rgba(245,215,110,0.22), rgba(212,175,55,0.02) 70%);
+    }
+    .ambient-b {
+      width: 180px; height: 180px;
+      left: 5%; bottom: 10%;
+      background: radial-gradient(circle at 30% 30%, rgba(120,200,160,0.14), rgba(0,0,0,0) 72%);
+    }
+
+    /* тач-устройства: эффекты наведения не обязательны */
+    @media (hover: none) {
+      .hero-media { transform: none; }
+      .hero-media:hover { transform: none; }
+      .wa-label { display: none; }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero-copy { text-align: center; }
+      .subtitle { margin: 0 auto 28px; }
+      .hero-actions { justify-content: center; }
+      .hero-trust { justify-content: center; }
+      .hero-media { max-width: 760px; margin: 0 auto; transform: none; }
+      .hero-media:hover { transform: none; }
+    }
+
     @media (max-width: 700px) {
       .form-grid { grid-template-columns: 1fr; }
       .field.full { grid-column: span 1; }
       .order-wrap { padding: 26px 18px; }
       .nav { justify-content: center; }
-      .nav-links { justify-content: center; }
+      .nav-links { justify-content: center; gap: 14px; }
       .wa-float { width: 56px; height: 56px; right: 16px; bottom: 16px; }
-      .wa-float svg { width: 30px; height: 30px; }
-      .wa-label { display: none; }
+      .wa-float svg { width: 28px; height: 28px; }
+      .product-media { height: 220px; }
+      .hero-badge-float { left: 18px; bottom: 18px; font-size: 0.8rem; }
+    }
+
+    @media (max-width: 420px) {
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .catalog-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .product, .feature, .delivery-card, .review, .btn, .btn-sm, .wa-float, .hero-media, .hero-media img, .product-img {
+        transition: none !important;
+        animation: none !important;
+      }
+      .wa-float::before { animation: none; }
     }
   </style>
 </head>
@@ -525,7 +827,7 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#top">Аль-Фаида</a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Главная навигация">
         <a href="#catalog">Каталог</a>
         <a href="#delivery">Доставка</a>
         <a href="#about">Почему мы</a>
@@ -538,19 +840,30 @@
 
   <main id="top">
     <section class="hero">
-      <div class="container">
-        <span class="badge">Халяль · 100% натурально · Без сои</span>
-        <h1>Аль-Фаида: <span class="accent">Настоящий вкус без сои</span></h1>
-        <p class="subtitle">Собственное производство в Египте. Натуральные колбасы, сосиски и копчёная рыба — честный состав и настоящий вкус.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#order">Сделать заказ</a>
-          <a class="btn btn-outline" href="#catalog">Смотреть каталог</a>
+      <div class="ambient ambient-a" aria-hidden="true"></div>
+      <div class="ambient ambient-b" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge">Халяль · 100% натурально · Без сои</span>
+          <h1>Аль-Фаида: <span class="accent">Настоящий вкус без сои</span></h1>
+          <p class="subtitle">Собственное производство в Египте. Натуральные колбасы, сосиски и копчёная рыба — честный состав и настоящий вкус.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#order">Сделать заказ</a>
+            <a class="btn btn-outline" href="#catalog">Смотреть каталог</a>
+          </div>
+          <div class="hero-trust">
+            <span class="hero-stars" aria-hidden="true">★★★★★</span>
+            <span>Нам доверяют семьи в Египте</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>100% халяль · без сои</span>
+          </div>
         </div>
-        <div class="hero-trust">
-          <span class="hero-stars">★★★★★</span>
-          <span>Нам доверяют семьи в Египте</span>
-          <span class="dot"></span>
-          <span>100% халяль · без сои</span>
+
+        <div class="hero-media reveal">
+          <div class="hero-media-inner">
+            <img src="assets/products/hero-card.jpg" alt="Нарезка и мясные деликатесы — премиальная подача" width="900" height="675" fetchpriority="high" decoding="async">
+          </div>
+          <div class="hero-badge-float">Собственное производство · Египет</div>
         </div>
       </div>
     </section>
@@ -560,12 +873,16 @@
     <section id="catalog">
       <div class="container">
         <h2 class="section-title">Наш <span class="accent">каталог</span></h2>
-        <p class="section-sub">Выберите любимое — готовим из отборного мяса и рыбы, без сои и лишних добавок.</p>
+        <p class="section-sub">Выберите любимое — готовим из отборного мяса и рыбы, без сои и лишних добавок. Фото обновляются по мере поступления.</p>
 
         <div class="catalog-grid">
-          <article class="product">
-            <div class="product-img placeholder" aria-label="Колбаса говяжья">
-              <span>🥩</span>
+
+          <article class="product reveal">
+            <div class="product-media placeholder">
+              <div class="ph-inner">
+                <span>🥩</span>
+                <small>Фото скоро появится</small>
+              </div>
             </div>
             <div class="product-body">
               <span class="product-tag">Колбасы</span>
@@ -575,13 +892,16 @@
                 <span class="price">— EGP</span>
                 <span class="weight">за 1 кг</span>
               </div>
-              <button class="btn-sm" data-product="Колбаса говяжья классическая">Заказать</button>
+              <button class="btn-sm" data-product="Колбаса говяжья классическая" type="button">Заказать</button>
             </div>
           </article>
 
-          <article class="product">
-            <div class="product-img placeholder" aria-label="Колбаса пряная">
-              <span>🌶️</span>
+          <article class="product reveal">
+            <div class="product-media placeholder">
+              <div class="ph-inner">
+                <span>🌶️</span>
+                <small>Фото скоро появится</small>
+              </div>
             </div>
             <div class="product-body">
               <span class="product-tag">Колбасы</span>
@@ -591,13 +911,13 @@
                 <span class="price">— EGP</span>
                 <span class="weight">за 1 кг</span>
               </div>
-              <button class="btn-sm" data-product="Колбаса пряная">Заказать</button>
+              <button class="btn-sm" data-product="Колбаса пряная" type="button">Заказать</button>
             </div>
           </article>
 
-          <article class="product">
-            <div class="product-img placeholder" aria-label="Сосиски молочные">
-              <span>🌭</span>
+          <article class="product reveal">
+            <div class="product-media">
+              <img class="product-img" src="assets/products/milk-sausages-card.jpg" alt="Сосиски молочные — подача на столе" width="600" height="396" loading="lazy" decoding="async">
             </div>
             <div class="product-body">
               <span class="product-tag">Сосиски</span>
@@ -607,13 +927,16 @@
                 <span class="price">— EGP</span>
                 <span class="weight">за 1 кг</span>
               </div>
-              <button class="btn-sm" data-product="Сосиски молочные">Заказать</button>
+              <button class="btn-sm" data-product="Сосиски молочные" type="button">Заказать</button>
             </div>
           </article>
 
-          <article class="product">
-            <div class="product-img placeholder" aria-label="Сосиски гриль">
-              <span>🔥</span>
+          <article class="product reveal">
+            <div class="product-media placeholder">
+              <div class="ph-inner">
+                <span>🔥</span>
+                <small>Фото скоро появится</small>
+              </div>
             </div>
             <div class="product-body">
               <span class="product-tag">Сосиски</span>
@@ -623,13 +946,16 @@
                 <span class="price">— EGP</span>
                 <span class="weight">за 1 кг</span>
               </div>
-              <button class="btn-sm" data-product="Сосиски гриль">Заказать</button>
+              <button class="btn-sm" data-product="Сосиски гриль" type="button">Заказать</button>
             </div>
           </article>
 
-          <article class="product">
-            <div class="product-img placeholder" aria-label="Рыба копчёная">
-              <span>🐟</span>
+          <article class="product reveal">
+            <div class="product-media placeholder">
+              <div class="ph-inner">
+                <span>🐟</span>
+                <small>Фото скоро появится</small>
+              </div>
             </div>
             <div class="product-body">
               <span class="product-tag">Копчёная рыба</span>
@@ -639,13 +965,16 @@
                 <span class="price">— EGP</span>
                 <span class="weight">за 1 кг</span>
               </div>
-              <button class="btn-sm" data-product="Рыба горячего копчения">Заказать</button>
+              <button class="btn-sm" data-product="Рыба горячего копчения" type="button">Заказать</button>
             </div>
           </article>
 
-          <article class="product">
-            <div class="product-img placeholder" aria-label="Рыба холодного копчения">
-              <span>✨</span>
+          <article class="product reveal">
+            <div class="product-media placeholder">
+              <div class="ph-inner">
+                <span>✨</span>
+                <small>Фото скоро появится</small>
+              </div>
             </div>
             <div class="product-body">
               <span class="product-tag">Копчёная рыба</span>
@@ -655,9 +984,10 @@
                 <span class="price">— EGP</span>
                 <span class="weight">за 1 кг</span>
               </div>
-              <button class="btn-sm" data-product="Рыба холодного копчения">Заказать</button>
+              <button class="btn-sm" data-product="Рыба холодного копчения" type="button">Заказать</button>
             </div>
           </article>
+
         </div>
       </div>
     </section>
@@ -668,29 +998,29 @@
         <p class="section-sub">Свежая продукция приедет к вам охлаждённой и в аккуратной упаковке. Условия ниже — пример, точные цифры уточняйте при заказе.</p>
 
         <div class="delivery-grid">
-          <div class="delivery-card">
+          <div class="delivery-card reveal">
             <span class="icon">🚚</span>
             <h3>Доставка по городу</h3>
             <p>Привезём заказ до двери. Стоимость доставки — <strong>[уточнить]</strong>, при заказе от <strong>[сумма]</strong> — бесплатно.</p>
           </div>
-          <div class="delivery-card">
+          <div class="delivery-card reveal">
             <span class="icon">🏬</span>
             <h3>Самовывоз</h3>
             <p>Заберите заказ на нашей точке. Адрес: <strong>[укажите адрес]</strong>, работаем <strong>[часы работы]</strong>.</p>
           </div>
-          <div class="delivery-card">
+          <div class="delivery-card reveal">
             <span class="icon">🧊</span>
             <h3>Свежесть в пути</h3>
             <p>Вакуумная упаковка и охлаждение сохраняют вкус и свежесть продукта во время доставки.</p>
           </div>
-          <div class="delivery-card">
+          <div class="delivery-card reveal">
             <span class="icon">💬</span>
             <h3>Заказ в один клик</h3>
             <p>Оформите через форму или напишите в WhatsApp — соберём заказ и подтвердим удобное время.</p>
           </div>
         </div>
 
-        <div class="delivery-note">
+        <div class="delivery-note reveal">
           🕒 <strong>Приём заказов:</strong> ежедневно, [часы]. Доставка по городу — [сроки]. Оплата наличными или переводом.
         </div>
       </div>
@@ -701,22 +1031,22 @@
         <h2 class="section-title">Почему <span class="accent">Аль-Фаида</span></h2>
         <p class="section-sub">Мы делаем продукцию, которой доверяем сами и кормим свои семьи.</p>
         <div class="features">
-          <div class="feature">
+          <div class="feature reveal">
             <span class="icon">🌿</span>
             <h3>100% халяль</h3>
             <p>Строгое соблюдение халяль-стандартов на каждом этапе производства.</p>
           </div>
-          <div class="feature">
+          <div class="feature reveal">
             <span class="icon">🚫</span>
             <h3>Без сои</h3>
             <p>Только натуральное мясо и рыба — никаких заменителей и скрытых добавок.</p>
           </div>
-          <div class="feature">
+          <div class="feature reveal">
             <span class="icon">🏭</span>
             <h3>Свое производство</h3>
             <p>Контролируем качество от подбора сырья до готового продукта.</p>
           </div>
-          <div class="feature">
+          <div class="feature reveal">
             <span class="icon">📍</span>
             <h3>Сделано в Египте</h3>
             <p>Локальное производство и свежая продукция для наших покупателей.</p>
@@ -731,33 +1061,33 @@
         <p class="section-sub">Нам доверяют семьи — вот что говорят наши покупатели. (Примеры отзывов, скоро добавим реальные.)</p>
 
         <div class="reviews-grid">
-          <div class="review">
-            <div class="review-stars">★★★★★</div>
+          <div class="review reveal">
+            <div class="review-stars" aria-label="5 из 5">★★★★★</div>
             <p class="review-text">«Настоящий вкус без сои — берём постоянно. Дети в восторге от сосисок, а мы спокойны за состав!»</p>
             <div class="review-author">
-              <span class="review-avatar">М</span>
+              <span class="review-avatar" aria-hidden="true">М</span>
               <div>
                 <div class="review-name">Марина</div>
                 <div class="review-role">Каир</div>
               </div>
             </div>
           </div>
-          <div class="review">
-            <div class="review-stars">★★★★★</div>
+          <div class="review reveal">
+            <div class="review-stars" aria-label="5 из 5">★★★★★</div>
             <p class="review-text">«Копчёная рыба — просто объедение. Свежая, ароматная, в золотистой корочке. Как надо!»</p>
             <div class="review-author">
-              <span class="review-avatar">А</span>
+              <span class="review-avatar" aria-hidden="true">А</span>
               <div>
                 <div class="review-name">Ахмед</div>
                 <div class="review-role">Александрия</div>
               </div>
             </div>
           </div>
-          <div class="review">
-            <div class="review-stars">★★★★★</div>
+          <div class="review reveal">
+            <div class="review-stars" aria-label="5 из 5">★★★★★</div>
             <p class="review-text">«Заказываем всей семьёй — довольны и качеством, и доставкой. Всё приезжает свежим и вовремя.»</p>
             <div class="review-author">
-              <span class="review-avatar">О</span>
+              <span class="review-avatar" aria-hidden="true">О</span>
               <div>
                 <div class="review-name">Ольга</div>
                 <div class="review-role">Каир</div>
@@ -772,7 +1102,7 @@
       <div class="container">
         <h2 class="section-title">Частые <span class="accent">вопросы</span></h2>
         <p class="section-sub">Коротко о главном — чтобы заказывать было спокойно и уверенно.</p>
-        <div class="faq-wrap">
+        <div class="faq-wrap reveal">
           <details class="faq-item">
             <summary>Продукция действительно халяль?</summary>
             <p>Да. Мы соблюдаем халяль-стандарты на всех этапах: подбор сырья, производство и упаковка. Сертификат предоставим по запросу.</p>
@@ -802,16 +1132,16 @@
         <h2 class="section-title">Оформить <span class="accent">заказ</span></h2>
         <p class="section-sub">Заполните форму — мы откроем Telegram с готовым сообщением для @ilbra45.</p>
 
-        <div class="order-wrap">
+        <div class="order-wrap reveal">
           <form id="orderForm" novalidate>
             <div class="form-grid">
               <div class="field">
                 <label for="name">Ваше имя</label>
-                <input type="text" id="name" name="name" placeholder="Например: Ахмед" required>
+                <input type="text" id="name" name="name" placeholder="Например: Ахмед" autocomplete="name" required>
               </div>
               <div class="field">
                 <label for="phone">Телефон</label>
-                <input type="tel" id="phone" name="phone" placeholder="+20 ..." required>
+                <input type="tel" id="phone" name="phone" placeholder="+20 ..." autocomplete="tel" required>
               </div>
               <div class="field full">
                 <label for="product">Что хотите заказать</label>
@@ -831,7 +1161,7 @@
                 <textarea id="comment" name="comment" placeholder="Количество, адрес, удобное время..."></textarea>
               </div>
             </div>
-            <div class="form-error" id="formError"></div>
+            <div class="form-error" id="formError" aria-live="polite"></div>
             <div class="form-actions">
               <button type="submit" class="btn btn-primary">Отправить в Telegram</button>
             </div>
@@ -871,18 +1201,12 @@
       var commentInput = document.getElementById('comment');
       var errorEl = document.getElementById('formError');
 
-      document.querySelectorAll('.btn, .btn-sm, .wa-float').forEach(function (el) {
-        el.addEventListener('click', function () {
-          el.classList.remove('pressed');
-          void el.offsetWidth;
-          el.classList.add('pressed');
-          setTimeout(function () { el.classList.remove('pressed'); }, 650);
-        });
-      });
-
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      /* Плавное появление секций */
       if (!reduceMotion && 'IntersectionObserver' in window) {
-        var revealTargets = document.querySelectorAll('.section-title, .section-sub, .catalog-grid, .features, .delivery-grid, .reviews-grid, .faq-wrap, .order-wrap, .hero-trust');
+        var revealTargets = document.querySelectorAll('.reveal, .section-title, .section-sub, .delivery-note');
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -890,21 +1214,56 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
         revealTargets.forEach(function (t) {
-          t.classList.add('reveal');
+          if (!t.classList.contains('reveal')) t.classList.add('reveal');
           io.observe(t);
+        });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (t) { t.classList.add('in'); });
+      }
+
+      /* 3D-наклон и световое пятно на карточках (только мышь/трекпад) */
+      if (finePointer && !reduceMotion) {
+        document.querySelectorAll('.product').forEach(function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width;
+            var y = (e.clientY - r.top) / r.height;
+            var ry = (x - 0.5) * 10;
+            var rx = (0.5 - y) * 8;
+            card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+            card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+            card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+            card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+          });
+          card.addEventListener('pointerleave', function () {
+            card.style.setProperty('--ry', '0deg');
+            card.style.setProperty('--rx', '0deg');
+            card.style.removeProperty('--mx');
+            card.style.removeProperty('--my');
+          });
         });
       }
 
+      /* Погружение при нажатии на touch (без hover) */
+      document.querySelectorAll('.product').forEach(function (card) {
+        card.addEventListener('pointerdown', function () { card.classList.add('is-pressed'); });
+        card.addEventListener('pointerup', function () { card.classList.remove('is-pressed'); });
+        card.addEventListener('pointerleave', function () { card.classList.remove('is-pressed'); });
+        card.addEventListener('pointercancel', function () { card.classList.remove('is-pressed'); });
+      });
+
+      /* Кнопки "Заказать" — выбор товара + прокрутка */
       document.querySelectorAll('[data-product]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           productInput.value = btn.getAttribute('data-product');
-          document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
-          setTimeout(function () { nameInput.focus(); }, 350);
+          document.getElementById('order').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          setTimeout(function () { nameInput.focus({ preventScroll: true }); }, reduceMotion ? 0 : 350);
         });
       });
 
+      /* Отправка в Telegram */
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         errorEl.textContent = '';
